@@ -1,12 +1,10 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAction, useView } from "@/lib/api";
-import { initial, notify, update, useStore } from "@/stores";
+import { notify } from "@/stores";
 import { Button } from "@/components/ui";
 export default function Profile() {
   const { me } = useView(),
-    action = useAction(),
-    dark = useStore((s) => s.dark),
-    nav = useNavigate();
+    action = useAction();
   if (!me) return null;
   return (
     <div className="split">
@@ -68,24 +66,6 @@ export default function Profile() {
         )}
         <Link to="/favorites">Yêu thích</Link>
         <Link to="/orders">Lịch sử đơn hàng</Link>
-        <button onClick={() => update({ dark: !dark })}>
-          {dark ? "Giao diện sáng" : "Giao diện tối"}
-        </button>
-        <button
-          onClick={() =>
-            action.mutate(
-              { path: "auth/logout" },
-              {
-                onSuccess: () => {
-                  update({ ...initial, dark });
-                  nav("/login");
-                },
-              },
-            )
-          }
-        >
-          Đăng xuất
-        </button>
       </div>
     </div>
   );

@@ -10,6 +10,7 @@ import { Routes, Route, Navigate, Link, useLocation } from "react-router-dom";
 import { LazyMotion, MotionConfig, m as motion } from "motion/react";
 import { useData } from "@/lib/api";
 import { toast, useStore } from "@/stores";
+import AvatarMenu from "./AvatarMenu";
 import Header, { Intro } from "./Header";
 const features = () => import("./animation").then((m) => m.default);
 const Home = lazy(() => import("@/features/home")),
@@ -96,7 +97,7 @@ export default function App() {
               <Link className="logo" to="/">
                 HG Nông Sản
               </Link>
-              <Link to="/profile">{data.me?.name || "Tài khoản"}</Link>
+              <AvatarMenu />
             </div>
           </header>
         ) : (

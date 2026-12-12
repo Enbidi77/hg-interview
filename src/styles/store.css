@@ -559,3 +559,68 @@ del {
     box-shadow: var(--shadow);
   }
 }
+header .avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--deep);
+  font-weight: 700;
+  padding: 0;
+  border: 1px solid var(--line);
+}
+.avatar[data-state="open"] {
+  box-shadow: 0 0 0 3px var(--mint);
+}
+.account-menu {
+  z-index: 65;
+  min-width: 216px;
+  max-width: min(300px, 92vw);
+  animation: enter 0.16s ease-out;
+}
+.account-menu [role="menuitem"] {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--sm);
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+.account-menu [role="separator"] {
+  height: 1px;
+  background: var(--line);
+  margin: 4px 8px;
+}
+.account-menu [data-highlighted] {
+  background: var(--mint);
+  color: var(--deep);
+  outline: none;
+}
+.account-menu .logout {
+  color: #b91c1c;
+}
+.dark .account-menu .logout {
+  color: #ffaaaa;
+}
+@media (max-width: 360px) {
+  header .tools {
+    gap: 2px;
+  }
+  header .logo {
+    font-size: 16px;
+    gap: 4px;
+  }
+  header .logo svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+@media (min-width: 1000px) and (max-width: 1100px) {
+  nav.glass a {
+    padding: 0 9px;
+  }
+}

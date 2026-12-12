@@ -22,6 +22,7 @@ import { m as motion } from "motion/react";
 import { useState, useRef, useEffect } from "react";
 import { useStore } from "@/stores";
 import { useView } from "@/lib/api";
+import AvatarMenu from "./AvatarMenu";
 import { Sheet } from "@/components/ui";
 import { statuses } from "@/types";
 const links = [
@@ -141,6 +142,7 @@ export default function Header() {
               {count}
             </motion.b>
           </Link>
+          <AvatarMenu />
         </div>
       </div>
     </header>

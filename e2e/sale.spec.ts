@@ -6,7 +6,14 @@ test("customer sale", async ({ page }) => {
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/login");
   await click("Khách hàng");
-  await expect(page.getByText("Đăng xuất")).toBeVisible();
+  await expect(page).toHaveURL(/profile$/);
+  const avatar = page.getByRole("button", { name: "Menu tài khoản" });
+  await avatar.click();
+  await click("Giao diện tối");
+  await expect(page.locator("html")).toHaveClass(/dark/);
+  await avatar.click();
+  await click("Giao diện sáng");
+  await expect(page.locator("html")).not.toHaveClass(/dark/);
   await click("Trang chủ");
   await page.getByPlaceholder("Tìm kiếm nông sản...").fill("ST25");
   await expect(page).toHaveURL(/search/);
@@ -19,7 +26,7 @@ test("customer sale", async ({ page }) => {
   await expect(page.getByText("Đặt hàng thành công!")).toBeVisible();
   await click("Lịch sử đơn hàng");
   await expect(page.getByText("HG1201")).toBeVisible();
-  await click("Tài khoản");
+  await avatar.click();
   await click("Đăng xuất");
   await click("Nhân viên");
   await click("HG1201");
@@ -36,7 +43,7 @@ test("customer sale", async ({ page }) => {
   await click("Giao hàng");
   await click("Hoàn tất giao hàng");
   await expect(page.getByText(/Đã thanh toán/)).toBeVisible();
-  await click("Tài khoản");
+  await avatar.click();
   await click("Đăng xuất");
   await click("Quản trị viên");
   await expect(page.getByText("Doanh thu thuần")).toBeVisible();

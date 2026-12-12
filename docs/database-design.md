@@ -1,5 +1,13 @@
 # Proposed SQL Server model
 
+[![Detailed SQL Server entity relationship diagram for HG Nông Sản](database-diagram.png)](database-diagram.png)
+
+[Zoomable SVG](database-diagram.svg) · [Full-resolution PNG](database-diagram.png)
+
+The diagram expands the proposed model with suggested column names and SQL types. To update both images, edit [the diagram source](../scripts/database-diagram.mjs) and run `node scripts/database-diagram.mjs` from the project root with Chrome installed.
+
+## Relationships
+
 All Id columns are bigint primary keys except IdempotencyKeys and Inventory, whose composite keys are listed below. Use bigint VND, decimal(19,6) quantities, datetimeoffset timestamps, nvarchar labels and rowversion on mutable entities. Persist normalized identifiers. FK relationships are shown below.
 
 ```mermaid
