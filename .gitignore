@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-demo
+lh.json
+test-results
+playwright-report
+.env.local
+*.log
